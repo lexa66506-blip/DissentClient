@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>VodkaClient</title>
+<title>Dissent</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -906,6 +906,99 @@ nav {
 
 <body>
 
+<!-- Модальное окно с паролем для входа на сайт -->
+<div id="sitePasswordModal" style="
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+">
+    <div style="
+        background: rgba(25, 25, 25, 0.98);
+        border: 1px solid rgba(80, 80, 80, 0.4);
+        border-radius: 10px;
+        padding: 40px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+    ">
+        <h2 style="
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #fff;
+        ">Dissent</h2>
+        <p style="
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        ">Введите пароль для входа</p>
+        
+        <input type="password" id="sitePasswordInput" placeholder="Пароль" style="
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(60, 60, 60, 0.5);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        ">
+        
+        <div id="sitePasswordError" style="
+            color: #ff5555;
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: none;
+        ">Неверный пароль</div>
+        
+        <button onclick="checkSitePassword()" style="
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border: 1px solid rgba(60, 60, 60, 0.5);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        " onmouseover="this.style.background='linear-gradient(135deg, #2a2a2a, #1a1a1a)'" onmouseout="this.style.background='linear-gradient(135deg, #1a1a1a, #0a0a0a)'">
+            Войти
+        </button>
+    </div>
+</div>
+
+<script>
+const SITE_PASSWORD = 'dissent2025';
+
+// Проверка сохраненного доступа
+if (localStorage.getItem('siteAccess') === 'granted') {
+    document.getElementById('sitePasswordModal').style.display = 'none';
+}
+
+function checkSitePassword() {
+    const input = document.getElementById('sitePasswordInput').value;
+    if (input === SITE_PASSWORD) {
+        localStorage.setItem('siteAccess', 'granted');
+        document.getElementById('sitePasswordModal').style.display = 'none';
+    } else {
+        document.getElementById('sitePasswordError').style.display = 'block';
+        document.getElementById('sitePasswordInput').value = '';
+    }
+}
+
+document.getElementById('sitePasswordInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') checkSitePassword();
+});
+</script>
+
 <!-- Кнопка "WebSite created by:" в правом верхнем углу -->
 <div id="creditsBtn" style="
     position: fixed;
@@ -1012,7 +1105,7 @@ nav {
 
 <!-- Навигация -->
 <nav>
-    <div class="logo">VodkaClient</div>
+    <div class="logo">Dissent</div>
     <div class="nav-links">
         <a href="https://t.me/SmertnixVteste" target="_blank">Поддержка</a>
         <a href="#" id="downloadBtn">Скачать лаунчер</a>
@@ -1051,12 +1144,12 @@ nav {
                 
                 <!-- Внутренний куб с логотипом -->
                 <div class="inner-cube">
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
-                    <div class="inner-face"><img src="logo.png" alt="VodkaClient Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
+                    <div class="inner-face"><img src="Dissent.png" alt="Dissent Logo"></div>
                 </div>
             </div>
         </div>
@@ -1100,16 +1193,6 @@ nav {
             <h3>Удобство использования</h3>
             <p>Наш клиент разработан с учетом удобства использования. Интуитивно понятный интерфейс и простая настройка позволят вам быстро освоиться и начать играть с максимальным комфортом.</p>
         </div>
-    </div>
-</section>
-
-<!-- Секция с изображением -->
-<section class="vodka-section">
-    <div class="vodka-container">
-        <img src="Vodka.png" alt="Vodka" class="vodka-image">
-    </div>
-</section>
-
     </div>
 </section>
 
@@ -1465,7 +1548,7 @@ async function getFreeDay() {
             font-size: 14px;
             margin-bottom: 10px;
         ">
-            Copyright © 2025 VodkaClient. Все права защищены.<br>
+            Copyright © 2025 Dissent. Все права защищены.<br>
             Проект никак не относится к Mojang, AB.
         </p>
         <button id="rulesBtn" style="
